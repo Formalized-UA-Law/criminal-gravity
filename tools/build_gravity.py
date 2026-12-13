@@ -37,7 +37,7 @@ SECTION_RE = re.compile(r"^#{1,5}\s+\S")
 LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
 WORDS = {
-    "одного": 1, "однієї": 1, "два": 2, "двох": 2, "три": 3, "трьох": 3, "чотирьох": 4,
+    "один": 1, "одного": 1, "однієї": 1, "два": 2, "двох": 2, "три": 3, "трьох": 3, "чотирьох": 4,
     "п'ять": 5, "п'яти": 5, "шести": 6, "семи": 7, "восьми": 8, "дев'яти": 9,
     "десять": 10, "десяти": 10, "одинадцяти": 11, "дванадцяти": 12, "тринадцяти": 13, "чотирнадцяти": 14, "п'ятнадцять": 15, "п'ятнадцяти": 15,
     "сімнадцяти": 17, "вісімнадцяти": 18,
@@ -166,15 +166,15 @@ OPENING_RE = re.compile(r"^кара(?:є|ю)ться штрафом ")
 FINE_RE = re.compile(
     r"^кара(?:є|ю)ться штрафом (?:(?:у|в) розмірі )?(?:від " + NUM + " до " + NUM + "|до " + NUM + "|" + NUM + ")" + NMDG
 )
-TERM = "(?:від " + NUM + " до " + NUM + "|до " + NUM + ") (?:років|року)"
+TERM = "(?:від " + NUM + " до " + NUM + "|до " + NUM + "|" + NUM + ") (?:років|року|рік)"
 YEARS_RE = re.compile("на строк " + TERM)
-IMPRISONMENT = "позбавленням волі на "
-OWN_TERM_RE = re.compile("позбавленням волі на строк " + TERM)
+IMPRISONMENT_RE = re.compile("(?<!довічним )позбавленням волі")
+OWN_TERM_RE = re.compile("позбавленням волі (?:на строк |строком на )?" + TERM)
 SAME_TERM = "позбавленням волі на той самий строк"
 
 
 def term_of(match: re.Match) -> int:
-    return number(match.group(2) or match.group(3))
+    return number(match.group(2) or match.group(3) or match.group(4))
 
 
 def sanction_in(soft: str) -> dict | None:
@@ -192,7 +192,7 @@ def sanction_in(soft: str) -> dict | None:
         low, high = None, number(fine.group(3))
     else:
         low = high = number(fine.group(4))
-    mentions = soft.count(IMPRISONMENT)
+    mentions = len(IMPRISONMENT_RE.findall(soft))
     term = None
     same = False
     if mentions > 1:
@@ -363,12 +363,12 @@ def tallies(data: dict) -> dict:
 
 EXPECTED_SANCTIONS = 307
 EXPECTED_TALLIES = {
-    "byGravity": {"misdemeanor": 100, "minor": 180, "grave": 17, "especiallyGrave": 10},
-    "fineOnlyByGravity": {"misdemeanor": 100, "minor": 62, "grave": 7, "especiallyGrave": 9},
+    "byGravity": {"misdemeanor": 99, "minor": 181, "grave": 17, "especiallyGrave": 10},
+    "fineOnlyByGravity": {"misdemeanor": 99, "minor": 62, "grave": 7, "especiallyGrave": 9},
     "fineClassAboveTermClass": 2,
-    "fineClassBelowTermClass": 58,
-    "minorWithShortTerm": 21,
-    "smallFinePossibleByGravity": {"minor": 163, "grave": 2, "especiallyGrave": 0},
+    "fineClassBelowTermClass": 59,
+    "minorWithShortTerm": 22,
+    "smallFinePossibleByGravity": {"minor": 164, "grave": 2, "especiallyGrave": 0},
 }
 
 

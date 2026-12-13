@@ -306,7 +306,7 @@ def sanctions : List Sanction := [
   { line := 10269, fineLow := some 2000, fineHigh := 4000, term := 0 },
   { line := 10290, fineLow := some 4000, fineHigh := 6000, term := 0 },
   { line := 10296, fineLow := some 6000, fineHigh := 8000, term := 2 },
-  { line := 10311, fineLow := some 2500, fineHigh := 3000, term := 0 },
+  { line := 10311, fineLow := some 2500, fineHigh := 3000, term := 1 },
   { line := 10323, fineLow := some 2000, fineHigh := 4000, term := 0 },
   { line := 10347, fineLow := some 1000, fineHigh := 4000, term := 4 },
   { line := 10401, fineLow := some 1000, fineHigh := 4000, term := 2 },
@@ -354,8 +354,8 @@ theorem sanctions_ok :
 
 /-- How many of these sanctions fall into each class of article 12. -/
 theorem sanctions_by_gravity :
-    (sanctions.filter (fun s => gravity classes s == .misdemeanor)).length = 100 ∧
-      (sanctions.filter (fun s => gravity classes s == .crime .minor)).length = 180 ∧
+    (sanctions.filter (fun s => gravity classes s == .misdemeanor)).length = 99 ∧
+      (sanctions.filter (fun s => gravity classes s == .crime .minor)).length = 181 ∧
       (sanctions.filter (fun s => gravity classes s == .crime .grave)).length = 17 ∧
       (sanctions.filter (fun s => gravity classes s == .crime .especiallyGrave)).length = 10 := by
   decide
@@ -375,7 +375,7 @@ theorem fine_and_term_disagree :
     (sanctions.filter (fun s => decide (0 < s.term) &&
         decide (rank (byTerm classes s.term) < rank (byFine classes s.fineHigh)))).length = 2 ∧
       (sanctions.filter (fun s => decide (0 < s.term) &&
-        decide (rank (byFine classes s.fineHigh) < rank (byTerm classes s.term)))).length = 58 := by
+        decide (rank (byFine classes s.fineHigh) < rank (byTerm classes s.term)))).length = 59 := by
   decide
 
 /-- Article 49: a minor crime punished by a fine only waits longer than a minor
@@ -390,7 +390,7 @@ theorem fine_only_minor_waits_longer (term : Nat) (h1 : 0 < term)
 theorem minor_crimes_on_each_side :
     (sanctions.filter (fun s => s.term == 0 && gravity classes s == .crime .minor)).length = 62 ∧
       (sanctions.filter (fun s => decide (0 < s.term) && decide (s.term ≤ prosecution.shortTerm))).length =
-        21 := by
+        22 := by
   decide
 
 /-- Article 49 part 2: for an especially grave crime the period of part 1 already
@@ -423,7 +423,7 @@ theorem doubled_third_is_the_fourth : 2 * execution.third = execution.fourth := 
 imposed as the main punishment, by class. For each of them item 5 and one of
 items 7 to 9 name the same convicted person. -/
 theorem small_fine_for_a_crime_is_possible :
-    (sanctions.filter (fun s => smallFinePossible smallFine s && gravity classes s == .crime .minor)).length = 163 ∧
+    (sanctions.filter (fun s => smallFinePossible smallFine s && gravity classes s == .crime .minor)).length = 164 ∧
       (sanctions.filter (fun s => smallFinePossible smallFine s && gravity classes s == .crime .grave)).length = 2 ∧
       (sanctions.filter (fun s => smallFinePossible smallFine s &&
         gravity classes s == .crime .especiallyGrave)).length = 0 := by

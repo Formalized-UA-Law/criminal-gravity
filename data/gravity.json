@@ -3206,7 +3206,7 @@
       "excluded": false,
       "fineLow": 2500,
       "fineHigh": 3000,
-      "term": null,
+      "term": 1,
       "sameTerm": false
     },
     {
@@ -3612,22 +3612,22 @@
   },
   "tallies": {
     "byGravity": {
-      "misdemeanor": 100,
-      "minor": 180,
+      "misdemeanor": 99,
+      "minor": 181,
       "grave": 17,
       "especiallyGrave": 10
     },
     "fineOnlyByGravity": {
-      "misdemeanor": 100,
+      "misdemeanor": 99,
       "minor": 62,
       "grave": 7,
       "especiallyGrave": 9
     },
     "fineClassAboveTermClass": 2,
-    "fineClassBelowTermClass": 58,
-    "minorWithShortTerm": 21,
+    "fineClassBelowTermClass": 59,
+    "minorWithShortTerm": 22,
     "smallFinePossibleByGravity": {
-      "minor": 163,
+      "minor": 164,
       "grave": 2,
       "especiallyGrave": 0
     }
