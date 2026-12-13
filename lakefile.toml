@@ -1,0 +1,6 @@
+name = "criminalGravity"
+version = "0.1.0"
+defaultTargets = ["CriminalGravity"]
+
+[[lean_lib]]
+name = "CriminalGravity"
